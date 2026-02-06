@@ -23,6 +23,11 @@ class Program
                 case "add":
                     Console.Write("Title: ");
                     var title = Console.ReadLine();
+                    if (string.IsNullOrEmpty(title))
+                    {
+                        Console.WriteLine("Title cannot be empty.");
+                        break;
+                    }
                     Console.Write("Description: ");
                     var description = Console.ReadLine();
                     service.AddItem(title, description, 1);
